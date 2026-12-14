@@ -118,7 +118,7 @@ onMounted(() => {
                 const r = elNode('rect', { x: cx, y, width: drawW, height: BH, fill: CATS[i].c, rx: 2 })
                 svg.appendChild(r)
                 const hit = elNode('rect', { x: cx, y: y - 6, width: Math.max(drawW, 8), height: BH + 12, class: 'hit' })
-                bindTip(hit, `<b>${CATS[i].key}</b> — ${row.w}<span class="t-sub">${val} issues · ${pctv.toFixed(1)}% of ${row.total}</span>`)
+                bindTip(hit, `<b>${CATS[i].key}</b>: ${row.w}<span class="t-sub">${val} issues · ${pctv.toFixed(1)}% of ${row.total}</span>`)
                 svg.appendChild(hit)
 
                 const lab = pctv.toFixed(1) + '%'
@@ -273,7 +273,7 @@ onMounted(() => {
 
         <section class="card">
             <h2>Median days per workflow stage</h2>
-            <p class="sub">Reconstructed from Jira status histories. Dev, deployment, and blocked time shrank; QA and stakeholder review grew — the deliberate quality tradeoff behind the defect drop.</p>
+            <p class="sub">Reconstructed from Jira status histories. Dev, deployment, and blocked time shrank; QA and stakeholder review grew: the deliberate quality tradeoff behind the defect drop.</p>
             <div class="legend" id="lg-stage"></div>
             <svg id="c-stage" viewBox="0 0 720 250" role="img" aria-label="Dumbbell chart of median days per workflow stage"></svg>
             <p class="note">Each row shows only issues that reached that stage. Cycle time overall (in progress → done) held flat at 6.9 → 6.8 days while the team grew from 4 to 7 engineers.</p>
