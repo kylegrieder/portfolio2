@@ -133,12 +133,11 @@ const allFigures = [
         <div class="card space-y-2">
             <div class="text-xl font-semibold">Current scope</div>
             <p class="text-neutral-200 leading-relaxed">
-                Lead COFI, the team behind
+                Founded and lead COFI, the team behind
                 <a href="https://arivo.com" target="_blank" class="underline hover:text-neutral-50">Arivo Acceptance</a>'s
-                auto-loan originations and funding systems. 7 engineers (5 permanent, 2 contractors) own 15
-                services, 13 in Go and 2 Vue/Nuxt apps, and I own architecture and delivery for the applications
-                supporting a loan portfolio of <span class="font-semibold">$600M+</span>
-                and fluctuating (<span class="text-neutral-400">$619M as of July 2026</span>).
+                auto-loan originations and funding systems. I grew it to 7 engineers (5 permanent, 2 contractors)
+                who own 15 services, 13 in Go and 2 Vue/Nuxt apps, and I own architecture and delivery for the
+                applications supporting a loan portfolio of <span class="font-semibold">$630M+</span>.
             </p>
             <p class="text-neutral-200 leading-relaxed">
                 Recipient of Arivo Acceptance's Journey of Excellence award.
@@ -146,7 +145,7 @@ const allFigures = [
         </div>
 
         <div class="space-y-4">
-            <div class="text-xl font-semibold text-center">Team Culture Turnaround</div>
+            <div class="text-xl font-semibold text-center">Team results</div>
             <p class="text-neutral-400 text-center -mt-2">
                 COFI team · Jira project CO · delivered work across two six-month windows.
             </p>

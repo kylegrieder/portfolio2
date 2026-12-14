@@ -63,9 +63,9 @@ onUnmounted(() => clearTimeout(rotateTimer))
         </div>
 
         <p class="text-center text-neutral-200 leading-relaxed">
-            At Arivo Acceptance I lead a team of 7 engineers, owning architecture and delivery for the
-            applications supporting a $600M+ loan portfolio. Outside of work I contribute to open-source
-            projects and build side projects end-to-end.
+            At Arivo Acceptance I founded and lead the COFI engineering team of 7, owning architecture and
+            delivery for the applications supporting a $630M+ loan portfolio. Outside of work I contribute to
+            open-source projects and build side projects end-to-end.
         </p>
 
         <div class="flex flex-wrap justify-center gap-2">
@@ -79,7 +79,7 @@ onUnmounted(() => clearTimeout(rotateTimer))
             </router-link>
             <router-link to="/case-studies" class="card items-center text-center hover:border-neutral-500 transition-colors">
                 <div class="text-xl font-semibold">Case Studies</div>
-                <div class="text-sm text-neutral-400 mt-1">Six systems built at Arivo Acceptance</div>
+                <div class="text-sm text-neutral-400 mt-1">Six projects at Arivo Acceptance</div>
             </router-link>
             <router-link to="/leadership" class="card items-center text-center hover:border-neutral-500 transition-colors">
                 <div class="text-xl font-semibold">Leadership</div>
