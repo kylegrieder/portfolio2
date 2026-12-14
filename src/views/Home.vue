@@ -4,7 +4,7 @@ import defaultPhoto from '../assets/images/kyle.grieder.png'
 import angelsGamePhoto from '../assets/images/kyle.grieder_angels_game.jpg'
 import beardPhoto from '../assets/images/kyle.grieder_beard.jpg'
 
-const dlResume = 'https://drive.google.com/uc?export=download&id=1lerCCIlI1fhryWvZ4mS8pURu6Hw7GrRO'
+const dlResume = '/resume.pdf'
 
 const skills = [
     'Go', 'Vue.js', 'TypeScript', 'MySQL', 'Docker', 'AWS',
@@ -87,6 +87,6 @@ onUnmounted(() => clearTimeout(rotateTimer))
             </router-link>
         </div>
 
-        <a :href="dlResume" class="underline hover:text-neutral-300">download resume</a>
+        <a :href="dlResume" download="Kyle_Grieder_Resume.pdf" class="underline hover:text-neutral-300">download resume</a>
     </div>
 </template>
