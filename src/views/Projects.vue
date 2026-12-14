@@ -40,9 +40,14 @@ const projects: Project[] = [
     },
     {
         name: 'Babyproof: Crib Defense',
-        role: 'Game developer, McGriffin Games',
-        stack: 'iOS',
-        description: 'A consumer iOS game from McGriffin Games, currently in external TestFlight beta.',
+        role: 'Solo developer and designer, McGriffin Games',
+        stack: 'Godot 4, GDScript',
+        description: 'A 2D bullet heaven crossed with tower defense: a sleep-deprived parent auto-attacks ' +
+            'waves of household pests, slips out between waves to gather materials, and builds walls, traps ' +
+            'and turrets around the crib that copy their own weapons. Built on a deterministic fixed-tick ' +
+            'simulation with data-driven content, tested with GUT and a headless bot-driven balance harness. ' +
+            'Designed and built by me using AI coding tools. Currently in closed playtesting, including an ' +
+            'external iOS TestFlight group; not yet released.',
         links: []
     }
 ]
