@@ -63,9 +63,9 @@ onUnmounted(() => clearTimeout(rotateTimer))
         </div>
 
         <p class="text-center text-neutral-200 leading-relaxed">
-            At Arivo Acceptance I lead a team of 7 engineers plus a dedicated PM and QA, owning architecture
-            and delivery for the applications supporting a $600M+ loan portfolio. Outside of work I contribute
-            to open-source projects and build side projects end-to-end.
+            At Arivo Acceptance I lead a team of 7 engineers, owning architecture and delivery for the
+            applications supporting a $600M+ loan portfolio. Outside of work I contribute to open-source
+            projects and build side projects end-to-end.
         </p>
 
         <div class="flex flex-wrap justify-center gap-2">
