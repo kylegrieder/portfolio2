@@ -34,9 +34,21 @@ const projects: Project[] = [
             'the system resource charts.',
         links: [
             { label: 'Repo', href: 'https://github.com/homarr-labs/homarr' },
-            { label: 'PR #5363 — Speedtest Tracker', href: 'https://github.com/homarr-labs/homarr/pull/5363' },
-            { label: 'PR #5492 — Auto theme mode', href: 'https://github.com/homarr-labs/homarr/pull/5492' }
+            { label: 'PR #5363: Speedtest Tracker', href: 'https://github.com/homarr-labs/homarr/pull/5363' },
+            { label: 'PR #5492: Auto theme mode', href: 'https://github.com/homarr-labs/homarr/pull/5492' }
         ]
+    },
+    {
+        name: 'Babyproof: Crib Defense',
+        role: 'Solo developer and designer, McGriffin Games',
+        stack: 'Godot 4, GDScript',
+        description: 'A 2D bullet heaven crossed with tower defense: a sleep-deprived parent auto-attacks ' +
+            'waves of household pests, slips out between waves to gather materials, and builds walls, traps ' +
+            'and turrets around the crib that copy their own weapons. Built on a deterministic fixed-tick ' +
+            'simulation with data-driven content, tested with GUT and a headless bot-driven balance harness. ' +
+            'Designed and built by me using AI coding tools. Currently in closed playtesting, including an ' +
+            'external iOS TestFlight group; not yet released.',
+        links: []
     }
 ]
 </script>
@@ -68,7 +80,7 @@ const projects: Project[] = [
                 <div class="text-sm text-neutral-400">Contributor, Dracula Team · JetBrains Theming API</div>
             </div>
             <p class="text-neutral-200 leading-relaxed">
-                Theme design and original Dracula palette are by the Dracula Team — my contribution was
+                Theme design and the original Dracula palette are by the Dracula Team. My contribution was
                 porting all 7 official variants (Pro, Blade, Buffy, Lincoln, Morbius, Van Helsing, and
                 Alucard) to JetBrains' theming API and building support for JetBrains' new Islands UI style.
                 The free edition of Dracula has 23k+ GitHub stars.
