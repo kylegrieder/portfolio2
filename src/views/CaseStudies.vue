@@ -10,6 +10,7 @@ interface CaseStudy {
 const caseStudies: CaseStudy[] = [
     {
         name: 'Original Loan Origination System',
+        role: 'Built as a team lead',
         problem: 'Arivo had no system to originate loans. The process depended on manual workflows with no ' +
             'centralized platform or bureau connectivity.',
         approach: 'Designed and built the origination system from the ground up, including direct TransUnion ' +

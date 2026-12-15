@@ -64,7 +64,7 @@ onUnmounted(() => clearTimeout(rotateTimer))
 
         <p class="text-center text-neutral-200 leading-relaxed">
             At Arivo Acceptance I founded and lead the COFI engineering team of 7, owning architecture and
-            delivery for the applications supporting a $630M+ loan portfolio. Outside of work I contribute to
+            delivery for the applications supporting a $650M+ loan portfolio. Outside of work I contribute to
             open-source projects and build side projects end-to-end.
         </p>
 

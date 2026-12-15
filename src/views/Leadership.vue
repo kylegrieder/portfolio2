@@ -137,10 +137,12 @@ const allFigures = [
                 <a href="https://arivo.com" target="_blank" class="underline hover:text-neutral-50">Arivo Acceptance</a>'s
                 auto-loan originations and funding systems. I grew it to 7 engineers (5 permanent, 2 contractors)
                 who own 15 services, 13 in Go and 2 Vue/Nuxt apps, and I own architecture and delivery for the
-                applications supporting a loan portfolio of <span class="font-semibold">$630M+</span>.
+                applications supporting a loan portfolio of <span class="font-semibold">$650M+</span>
+                and fluctuating (<span class="text-neutral-400">$655M as of Dec 14, 2026</span>).
             </p>
             <p class="text-neutral-200 leading-relaxed">
-                Recipient of Arivo Acceptance's Journey of Excellence award.
+                Recipient of Arivo Acceptance's Journey of Excellence award for contributions to the company's
+                technology platform.
             </p>
         </div>
 
