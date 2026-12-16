@@ -55,6 +55,23 @@ const caseStudies: CaseStudy[] = [
         outcome: 'Now used by 4 apps, standardizing UI patterns and cutting duplicate component work.'
     }
 ]
+
+// Full class names so Tailwind's JIT can see them. Each card cycles through one accent stripe.
+const accents = [
+    'border-l-sky-500',
+    'border-l-violet-500',
+    'border-l-emerald-500',
+    'border-l-amber-500',
+    'border-l-rose-500',
+    'border-l-cyan-500'
+]
+
+// Problem / Approach / Outcome keep the same color on every card so the structure reads at a glance.
+const sections = [
+    { key: 'problem', label: 'Problem', color: 'text-amber-400' },
+    { key: 'approach', label: 'Approach', color: 'text-sky-400' },
+    { key: 'outcome', label: 'Outcome', color: 'text-emerald-400' }
+] as const
 </script>
 
 <template>
@@ -65,22 +82,17 @@ const caseStudies: CaseStudy[] = [
             <a href="https://arivo.com" target="_blank" class="underline hover:text-neutral-200">Arivo Acceptance</a>.
         </p>
 
-        <div v-for="study in caseStudies" :key="study.name" class="card space-y-3">
+        <div v-for="(study, i) in caseStudies" :key="study.name"
+             class="card space-y-3 border-l-4" :class="accents[i % accents.length]">
             <div>
                 <div class="text-xl font-semibold">{{ study.name }}</div>
                 <div v-if="study.role" class="text-sm text-neutral-400">{{ study.role }}</div>
             </div>
-            <div>
-                <div class="text-sm font-semibold text-neutral-400 uppercase tracking-wide">Problem</div>
-                <p class="text-neutral-200 leading-relaxed">{{ study.problem }}</p>
-            </div>
-            <div>
-                <div class="text-sm font-semibold text-neutral-400 uppercase tracking-wide">Approach</div>
-                <p class="text-neutral-200 leading-relaxed">{{ study.approach }}</p>
-            </div>
-            <div>
-                <div class="text-sm font-semibold text-neutral-400 uppercase tracking-wide">Outcome</div>
-                <p class="text-neutral-200 leading-relaxed">{{ study.outcome }}</p>
+            <div v-for="section in sections" :key="section.key">
+                <div class="text-sm font-semibold uppercase tracking-wide" :class="section.color">
+                    {{ section.label }}
+                </div>
+                <p class="text-neutral-200 leading-relaxed">{{ study[section.key] }}</p>
             </div>
         </div>
     </div>
