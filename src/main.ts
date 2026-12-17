@@ -3,39 +3,58 @@ import {createRouter, createWebHashHistory, RouterOptions, RouterHistory} from "
 import './style.css'
 import App from './App.vue'
 
+declare module 'vue-router' {
+    interface RouteMeta {
+        title?: string
+    }
+}
+
+const siteName = 'kyle grieder'
 const history: RouterHistory = createWebHashHistory()
 const routerOptions: RouterOptions = {
     history,
+    // New pages open at the top; back/forward restores the earlier position.
+    scrollBehavior(_to, _from, savedPosition) {
+        return savedPosition ?? { top: 0 }
+    },
     routes: [
         {
             path: '/',
             alias: '/home',
             name: 'Home',
+            meta: { title: `${siteName} · Engineering Manager` },
             component: () => import('./views/Home.vue')
         },
         {
             path: '/projects',
             name: 'Projects',
+            meta: { title: `Projects · ${siteName}` },
             component: () => import('./views/Projects.vue')
         },
         {
             path: '/case-studies',
             name: 'CaseStudies',
+            meta: { title: `Case Studies · ${siteName}` },
             component: () => import('./views/CaseStudies.vue')
         },
         {
             path: '/leadership',
             name: 'Leadership',
+            meta: { title: `Leadership · ${siteName}` },
             component: () => import('./views/Leadership.vue')
         },
         {
             path: '/:pathMatch(.*)*',
             name: '404',
+            meta: { title: `Page not found · ${siteName}` },
             component: () => import('./views/404.vue')
         }
     ]
 }
 const router = createRouter(routerOptions)
+router.afterEach((to) => {
+    document.title = to.meta.title ?? siteName
+})
 const app = createApp(App)
 app.use(router)
 

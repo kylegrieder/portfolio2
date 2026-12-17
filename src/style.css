@@ -1,29 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    ::selection {
+        @apply bg-blue-600 text-white;
+    }
+
+    /* Themed focus ring: visible on the dark surface, never removed. */
+    :focus-visible {
+        outline: 2px solid theme('colors.blue.300');
+        outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+
+    p, li, dd {
+        text-wrap: pretty;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, ::before, ::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
 @layer components {
     .nav-link {
-        @apply text-neutral-300 hover:text-neutral-50 transition-colors;
+        @apply inline-flex min-h-[44px] items-center justify-center px-2 text-neutral-300 transition-colors hover:text-neutral-50;
     }
     .nav-link.router-link-exact-active {
-        @apply text-neutral-50 font-semibold underline underline-offset-4;
+        @apply font-semibold text-neutral-50 underline decoration-blue-400 decoration-2 underline-offset-8;
     }
     .card {
         @apply bg-neutral-900/60 rounded-2xl p-6 border border-neutral-700 text-left;
     }
-    .pill {
-        @apply bg-neutral-700 text-neutral-100 text-sm rounded-full px-3 py-1 whitespace-nowrap;
-    }
-    .stat-card {
-        @apply bg-neutral-900/60 rounded-2xl p-4 border border-neutral-700 text-center;
-    }
     .section-title {
         @apply text-3xl font-semibold mb-6 text-center;
     }
-    .link-pill {
-        @apply text-sm bg-neutral-700 hover:bg-neutral-600 transition-colors rounded-full px-3 py-1 whitespace-nowrap;
+
+    /* One link language: blue, underlined. Buttons are the only filled/outlined pills. */
+    .link {
+        @apply text-blue-300 underline decoration-blue-300/50 underline-offset-4 transition-colors hover:text-blue-200 hover:decoration-blue-200;
+    }
+    .btn-primary {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-blue-600 px-6 font-semibold text-white transition-colors hover:bg-blue-700;
+    }
+    .btn-secondary {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-500 px-5 text-neutral-100 transition-colors hover:bg-neutral-700;
+    }
+
+    /* Toggle buttons for the theme viewer. Selected state is color plus a check icon. */
+    .toggle {
+        @apply inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-neutral-700 px-4 text-sm text-neutral-100 transition-colors hover:bg-neutral-600;
+    }
+    .toggle[aria-pressed='true'] {
+        @apply bg-blue-600 text-white hover:bg-blue-600;
     }
 }
-
