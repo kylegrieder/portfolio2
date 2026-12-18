@@ -1,28 +1,20 @@
 <script setup lang="ts">
-import { ref, watch, nextTick } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref } from 'vue'
 import NavBar from './components/NavBar.vue'
 import ExternalLink from './components/ExternalLink.vue'
 
-const route = useRoute()
 const mainEl = ref<HTMLElement | null>(null)
 
 function focusMain() {
     mainEl.value?.focus({ preventScroll: true })
 }
-
-// Move focus to the page content after navigation so keyboard and screen reader users start there.
-watch(() => route.fullPath, async () => {
-    await nextTick()
-    focusMain()
-})
 </script>
 
 <template>
     <div class="flex flex-col bg-neutral-800 text-neutral-50 min-h-screen gap-6 p-4 font-qs cursor-default">
-        <!-- The router uses hash URLs, so a plain #main anchor would navigate. Focus the element instead. -->
+        <!-- Focus the element directly so following the link doesn't add a #main fragment to the URL. -->
         <a
-            href="#/"
+            href="#main"
             class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-white"
             @click.prevent="focusMain"
         >Skip to content</a>

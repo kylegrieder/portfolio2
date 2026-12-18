@@ -1,5 +1,5 @@
-import {createApp} from 'vue'
-import {createRouter, createWebHashHistory, RouterOptions, RouterHistory} from "vue-router";
+import {createApp, nextTick} from 'vue'
+import {createRouter, createWebHistory, START_LOCATION, RouterOptions, RouterHistory} from "vue-router";
 import './style.css'
 import App from './App.vue'
 
@@ -10,7 +10,10 @@ declare module 'vue-router' {
 }
 
 const siteName = 'kyle grieder'
-const history: RouterHistory = createWebHashHistory()
+
+// Real paths (kyleg.net/projects). Firebase Hosting rewrites every URL to index.html, so a direct
+// visit or a refresh on any path loads the app and the router picks the page.
+const history: RouterHistory = createWebHistory()
 const routerOptions: RouterOptions = {
     history,
     // New pages open at the top; back/forward restores the earlier position.
@@ -52,8 +55,23 @@ const routerOptions: RouterOptions = {
     ]
 }
 const router = createRouter(routerOptions)
-router.afterEach((to) => {
+
+// The site used hash URLs before (kyleg.net/#/projects). Send those old links to the matching real
+// path, whether they open in a new tab or in a tab that is already on the site.
+router.beforeEach((to) => {
+    if (to.path === '/' && to.hash.startsWith('#/') && !to.hash.startsWith('#//')) {
+        const target = router.resolve(to.hash.slice(1))
+        return { path: target.path, query: target.query, hash: target.hash, replace: true }
+    }
+})
+
+router.afterEach((to, from) => {
     document.title = to.meta.title ?? siteName
+    // After moving between pages, put focus on the page content so keyboard and screen reader users
+    // start there. Skip the first load, so the skip link stays the first Tab stop.
+    if (from !== START_LOCATION) {
+        nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
+    }
 })
 const app = createApp(App)
 app.use(router)
