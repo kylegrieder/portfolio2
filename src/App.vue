@@ -11,7 +11,7 @@ function focusMain() {
 </script>
 
 <template>
-    <div class="flex flex-col bg-neutral-800 text-neutral-50 min-h-screen gap-6 p-4 font-qs cursor-default">
+    <div class="frame">
         <!-- Focus the element directly so following the link doesn't add a #main fragment to the URL. -->
         <a
             href="#main"
@@ -19,19 +19,14 @@ function focusMain() {
             @click.prevent="focusMain"
         >Skip to content</a>
 
-        <header class="flex flex-col items-center gap-1 text-center">
-            <router-link
-                to="/"
-                class="text-4xl leading-tight transition-colors hover:text-neutral-300 sm:text-5xl"
-            >kyle grieder</router-link>
-            <NavBar />
-        </header>
+        <NavBar />
 
         <main id="main" ref="mainEl" tabindex="-1" class="w-full flex-1 focus:outline-none">
             <router-view />
         </main>
 
-        <footer class="mx-auto w-full max-w-3xl border-t border-neutral-700 pt-4 text-sm text-neutral-400">
+        <footer class="contact">
+            <h2>Get in touch<span>.</span></h2>
             <ul class="flex flex-wrap items-center gap-x-6 gap-y-0">
                 <li>
                     <a

@@ -26,7 +26,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
             <source :src="clipWebm" type="video/webm">
             <source :src="clipMp4" type="video/mp4">
         </video>
-        <p class="text-neutral-200">this isn't the page you're looking for...</p>
+        <p>this isn't the page you're looking for...</p>
         <router-link to="/" class="btn-primary">Back to home</router-link>
     </div>
 </template>

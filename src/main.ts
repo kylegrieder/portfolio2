@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter'
 import {createApp, nextTick} from 'vue'
 import {createRouter, createWebHistory, START_LOCATION, RouterOptions, RouterHistory} from "vue-router";
 import './style.css'
