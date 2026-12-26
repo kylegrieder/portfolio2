@@ -20,6 +20,17 @@ interface Project {
 
 const projects: Project[] = [
     {
+        name: 'The Conductor',
+        role: 'Creator',
+        stack: '3D mapping, live data, forecasting',
+        description: 'I built an interactive 3D map of Disneyland Resort that shows live ride wait times. ' +
+            'Scrub through the past 24 hours or look ahead to see projected waits for the rest of the day.',
+        links: [
+            { label: 'Explore the map', href: 'https://disneyland.kyleg.net/' },
+            { label: 'GitHub repo', href: 'https://github.com/kylegrieder/the-conductor' }
+        ]
+    },
+    {
         name: 'Homarr',
         role: 'Open-source contributor',
         stack: 'TypeScript, Next.js, tRPC',
@@ -29,7 +40,10 @@ const projects: Project[] = [
         links: [
             { label: 'Repo', href: 'https://github.com/homarr-labs/homarr' },
             { label: 'PR #5363: Speedtest Tracker', href: 'https://github.com/homarr-labs/homarr/pull/5363' },
-            { label: 'PR #5492: Auto theme mode', href: 'https://github.com/homarr-labs/homarr/pull/5492' }
+            { label: 'PR #5492: Auto theme mode', href: 'https://github.com/homarr-labs/homarr/pull/5492' },
+            { label: 'PR #7822: Responsive Speedtest layouts and advanced view', href: 'https://github.com/homarr-labs/homarr/pull/7822' },
+            { label: 'PR #7853: Sequential Speedtest requests', href: 'https://github.com/homarr-labs/homarr/pull/7853' },
+            { label: 'PR #7881: Full-size DNS hole controls', href: 'https://github.com/homarr-labs/homarr/pull/7881' }
         ]
     },
     {

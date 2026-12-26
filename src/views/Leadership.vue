@@ -146,12 +146,12 @@ const allFigures = [
 
         <section class="space-y-4">
             <h2 class="text-xl font-semibold">Team results</h2>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-300">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
                 COFI team, Jira project CO, delivered work across two six-month windows. I led the team through
                 this period. It began alongside a product manager transition, so I treat it as a team result, not
                 a solo one.
             </p>
-            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-300">
+            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700">
                 <span class="flex items-center gap-2">
                     <span class="inline-block h-3 w-3 rounded-sm bg-neutral-500"></span>Before: {{ teamWindows.before }}
                 </span>
@@ -162,7 +162,7 @@ const allFigures = [
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <MetricCompare v-for="metric in teamMetrics" :key="metric.label" v-bind="metric" />
             </div>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-300">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
                 I also introduced tech-debt tracking: 28 tech-debt items were completed in the last six months,
                 against essentially none tracked before.
             </p>
@@ -170,12 +170,12 @@ const allFigures = [
 
         <section class="space-y-4">
             <h2 class="text-xl font-semibold">Product engineering pilot</h2>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-300">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
                 Since September 2026 I have led a six-month pilot in which COFI runs without a day-to-day PM and
                 engineers own specs, stakeholder sign-off and QA. These results cover the four engineers in the
                 pilot.
             </p>
-            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-300">
+            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700">
                 <span class="flex items-center gap-2">
                     <span class="inline-block h-3 w-3 rounded-sm bg-neutral-500"></span>Before: {{ pilotWindows.before }}
                 </span>
@@ -186,7 +186,7 @@ const allFigures = [
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <MetricCompare v-for="metric in pilotMetrics" :key="metric.label" v-bind="metric" />
             </div>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-300">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
                 Throughput held: delivered work per engineer-month was 13.9 before the pilot and 13.5 during it
                 for the four pilot engineers, so there was no loss of throughput.
             </p>
