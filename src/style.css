@@ -300,8 +300,7 @@ a:hover .action,
   margin-bottom: 0.4em;
 }
 .contact .link,
-main > .mx-auto > p,
-main > .mx-auto > .text-neutral-300 {
+main > .mx-auto > p {
   color: inherit;
   text-decoration-color: #ba4100;
 }
