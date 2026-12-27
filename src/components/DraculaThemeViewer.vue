@@ -164,7 +164,7 @@ onUnmounted(() => {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Enlarged screenshot"
-                class="fixed inset-0 z-50 flex flex-col bg-black/95 font-qs"
+                class="fixed inset-0 z-50 flex flex-col bg-black/95"
                 @keydown.tab="trapTab"
             >
                 <div class="flex items-center justify-between gap-4 px-4 pt-2">

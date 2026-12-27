@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/dm-sans": "^6.0.0",
     "googleapis": "^118.0.0",
     "vite-plugin-require": "^1.1.10",
     "vue": "^3.2.47",

@@ -65,7 +65,8 @@
   --paper: #fff8ec;
   background: var(--paper);
   color: #080808;
-  font-family: "Inter Variable", Arial, sans-serif;
+  --site-font: "DM Sans Variable", Arial, sans-serif;
+  font-family: var(--site-font);
   letter-spacing: -0.025em;
 }
 .frame {
@@ -130,6 +131,7 @@ a:hover .action,
   bottom: 0;
 }
 .intro {
+  font-family: var(--site-font);
   position: relative;
   z-index: 1;
   width: 45%;
@@ -140,7 +142,9 @@ a:hover .action,
   line-height: 1.22;
 }
 .label {
-  font: bold 1.6cqw monospace;
+  font-weight: 750;
+  font-size: 1.6cqw;
+  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.13em;
 }
