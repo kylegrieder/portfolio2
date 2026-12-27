@@ -97,16 +97,8 @@ nav a {
 }
 .brand {
   margin-right: auto;
-  font-size: max(37px, 4cqw);
-  font-weight: 950;
-  letter-spacing: -0.105em;
-  line-height: 1;
-}
-.brand span {
-  background: var(--orange);
-  width: 0.26em;
-  height: 0.26em;
-  margin: 0.4em 0 0 0.23em;
+  width: max(75px, 8cqw);
+  min-height: 44px;
 }
 .touch {
   background: black;
