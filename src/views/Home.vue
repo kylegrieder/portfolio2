@@ -83,8 +83,8 @@ import Portrait from "../components/Portrait.vue";
           alt="Kyle at an Angels game"
         /><img
           loading="lazy"
-          src="../assets/images/kyle.grieder_beard.webp"
-          alt="Kyle with a beard"
+          src="../assets/images/kyle-family.webp"
+          alt="Kyle with his family"
         />
       </div>
     </section>

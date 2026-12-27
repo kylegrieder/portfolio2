@@ -45,7 +45,7 @@
         fill-rule="evenodd"
         d="M0 13Q-10 1 -10 -4A10 10 0 1 1 10 -4Q10 1 0 13M-4 -4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"
       />
-      <text x="20" y="6" style="font: bold 19px monospace; letter-spacing: 2px">
+      <text x="20" y="6" style="font-weight: 750; font-size: 19px; letter-spacing: 2px">
         LEHI, UT
       </text>
     </g>

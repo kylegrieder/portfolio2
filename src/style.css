@@ -65,7 +65,8 @@
   --paper: #fff8ec;
   background: var(--paper);
   color: #080808;
-  font-family: "Inter Variable", Arial, sans-serif;
+  --site-font: "DM Sans Variable", Arial, sans-serif;
+  font-family: var(--site-font);
   letter-spacing: -0.025em;
 }
 .frame {
@@ -97,16 +98,8 @@ nav a {
 }
 .brand {
   margin-right: auto;
-  font-size: max(37px, 4cqw);
-  font-weight: 950;
-  letter-spacing: -0.105em;
-  line-height: 1;
-}
-.brand span {
-  background: var(--orange);
-  width: 0.26em;
-  height: 0.26em;
-  margin: 0.4em 0 0 0.23em;
+  width: max(75px, 8cqw);
+  min-height: 44px;
 }
 .touch {
   background: black;
@@ -138,6 +131,7 @@ a:hover .action,
   bottom: 0;
 }
 .intro {
+  font-family: var(--site-font);
   position: relative;
   z-index: 1;
   width: 45%;
@@ -148,7 +142,9 @@ a:hover .action,
   line-height: 1.22;
 }
 .label {
-  font: bold 1.6cqw monospace;
+  font-weight: 750;
+  font-size: 1.6cqw;
+  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.13em;
 }
