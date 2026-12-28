@@ -14,8 +14,8 @@ const caseStudies: CaseStudy[] = [
         name: 'Loan Risk Calculation Engine',
         role: 'Built as a team lead',
         problem: 'Arivo needed risk scoring that could keep up as its models changed, without a code change each time.',
-        approach: 'Set up the service and wrote its first risk logic, using a config-driven design that stores the ' +
-            'risk model as data.',
+        approach: 'Set up a new config-driven risk engine that replaced earlier versions, and wrote its first risk ' +
+            'logic. The risk model is stored as data.',
         outcome: 'Risk models could be updated through configuration instead of code changes.'
     },
     {
@@ -30,9 +30,8 @@ const caseStudies: CaseStudy[] = [
         name: 'Dealer Loan Structuring Portal',
         role: 'Built as a team lead',
         problem: 'Dealers relied on an aging portal to structure and submit deals.',
-        approach: 'Started the new portal\'s codebase and led its development as a replacement for the older ' +
-            'version.',
-        outcome: 'Replaced the older portal with a new application where dealers structure and submit deals ' +
+        approach: 'Started the codebase for the rebuilt portal and led its development.',
+        outcome: 'A rebuild that replaced the previous version, where dealers structure and submit deals ' +
             'themselves.'
     },
     {
