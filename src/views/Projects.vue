@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import ParkPreview from '../components/ParkPreview.vue'
 import DraculaThemeViewer from '../components/DraculaThemeViewer.vue'
 import ExternalLink from '../components/ExternalLink.vue'
 
@@ -16,14 +15,13 @@ interface Project {
     details?: string
     note?: string
     embed?: { title: string; src: string }
-    preview?: 'parks' | 'dracula' | 'babyproof'
+    preview?: 'dracula' | 'babyproof'
     links: ProjectLink[]
 }
 
 const projects: Project[] = [
     {
         name: 'The Conductor',
-        preview: 'parks',
         role: 'Creator',
         stack: '3D mapping, live data, forecasting',
         description: 'I built an interactive 3D map of Disneyland Resort that shows live ride wait times. ' +
@@ -118,8 +116,7 @@ const projects: Project[] = [
                 loading="lazy"
                 class="block aspect-[16/10] w-full rounded-xl border-0 bg-neutral-800"
             />
-            <ParkPreview v-if="project.preview === 'parks'" />
-            <DraculaThemeViewer v-else-if="project.preview === 'dracula'" />
+            <DraculaThemeViewer v-if="project.preview === 'dracula'" />
             <figure v-else-if="project.preview === 'babyproof'">
                 <img
                     class="w-full rounded-xl"
