@@ -15,6 +15,7 @@ interface Project {
     details?: string
     note?: string
     viewer?: boolean
+    embed?: { title: string; src: string }
     links: ProjectLink[]
 }
 
@@ -25,6 +26,10 @@ const projects: Project[] = [
         stack: '3D mapping, live data, forecasting',
         description: 'I built an interactive 3D map of Disneyland Resort that shows live ride wait times. ' +
             'Scrub through the past 24 hours or look ahead to see projected waits for the rest of the day.',
+        embed: {
+            title: 'A tiny pixel-art Disneyland Resort, lit for the time of day in Anaheim',
+            src: 'https://disneyland.kyleg.net/mini/'
+        },
         links: [
             { label: 'Explore the map', href: 'https://disneyland.kyleg.net/' },
             { label: 'GitHub repo', href: 'https://github.com/kylegrieder/the-conductor' }
@@ -103,6 +108,13 @@ const projects: Project[] = [
             <p class="max-w-[65ch] leading-relaxed text-neutral-200">{{ project.description }}</p>
             <p v-if="project.details" class="max-w-[65ch] leading-relaxed text-neutral-300">{{ project.details }}</p>
             <p v-if="project.note" class="max-w-[65ch] text-sm leading-relaxed text-neutral-400">{{ project.note }}</p>
+            <iframe
+                v-if="project.embed"
+                :src="project.embed.src"
+                :title="project.embed.title"
+                loading="lazy"
+                class="block aspect-[16/10] w-full rounded-xl border-0 bg-neutral-800"
+            />
             <DraculaThemeViewer v-if="project.viewer" />
             <ul class="flex flex-wrap gap-x-5">
                 <li v-for="link in project.links" :key="link.href">
