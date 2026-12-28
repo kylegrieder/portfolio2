@@ -19,6 +19,7 @@ const teamWindows = { before: 'Aug 2024 to Jan 2025', now: 'Jun 14 to Dec 14, 20
 const pilotWindows = { before: 'Mar to Aug 2026', now: 'Sep 1 to Dec 14, 2026' }
 const teamPeriod = `Before: ${teamWindows.before}. Now: ${teamWindows.now}.`
 const pilotPeriod = `Before: ${pilotWindows.before}. Now: ${pilotWindows.now}.`
+const pilotPeriodThroughOct = `Before: ${pilotWindows.before}. Now: Sep to Oct 2026.`
 
 // The four results I would like to be judged on. Everything else lives in the table below.
 const teamMetrics: Metric[] = [
@@ -29,7 +30,7 @@ const teamMetrics: Metric[] = [
         now: 11.5,
         beforeText: '6.8',
         nowText: '11.5',
-        cohort: 'Whole COFI team',
+        cohort: 'COFI engineers, excluding my own tickets',
         period: teamPeriod,
         note: 'Ticket size is not controlled for.'
     },
@@ -42,7 +43,8 @@ const teamMetrics: Metric[] = [
         nowText: '11.8',
         cohort: 'Whole COFI team',
         period: teamPeriod,
-        note: '79 to 58 bugs that escaped to production, while delivery more than doubled.'
+        note: '79 to 58 bugs that escaped to production, while delivery more than doubled. ' +
+            'Based on how bugs were labeled in Jira.'
     },
     {
         label: 'Unplanned share of delivered work',
@@ -90,8 +92,7 @@ const pilotMetrics: Metric[] = [
         nowText: '40%',
         max: 100,
         cohort: pilotCohort,
-        period: pilotPeriod,
-        note: 'Measured through Oct 2026.'
+        period: pilotPeriodThroughOct
     },
     {
         label: 'Feature health updates written by engineers',
@@ -102,8 +103,7 @@ const pilotMetrics: Metric[] = [
         nowText: '34 of 39',
         max: 100,
         cohort: pilotCohort,
-        period: pilotPeriod,
-        note: 'Productboard updates, measured through Oct 2026.'
+        period: pilotPeriodThroughOct
     }
 ]
 
@@ -133,10 +133,10 @@ const allFigures = [
             <p class="max-w-[65ch] leading-relaxed text-neutral-200">
                 Founded and lead COFI, the team behind
                 <ExternalLink href="https://arivo.com">Arivo Acceptance</ExternalLink>'s
-                auto-loan originations and funding systems. I grew it to 7 engineers (5 permanent, 2 contractors)
-                who own 15 services, 13 in Go and 2 Vue/Nuxt apps, and I own architecture and delivery for the
-                applications supporting a loan portfolio of <span class="font-semibold">$650M+</span>
-                and fluctuating (<span class="text-neutral-300">$655M as of Dec 14, 2026</span>).
+                auto-loan originations and funding systems. I grew the team to 7 engineers at its peak (5
+                permanent, 2 contractors) and now lead 4, after the team moved to a product engineering model.
+                The team owns 15 services, and I'm responsible for architecture and delivery across them. Those
+                systems support originations and funding for a lender with a multimillion-dollar loan portfolio.
             </p>
             <p class="max-w-[65ch] leading-relaxed text-neutral-200">
                 Recipient of Arivo Acceptance's Journey of Excellence award for contributions to the company's
@@ -171,24 +171,25 @@ const allFigures = [
         <section class="space-y-4">
             <h2 class="text-xl font-semibold">Product engineering pilot</h2>
             <p class="max-w-[65ch] leading-relaxed text-neutral-700">
-                Since September 2026 I have led a six-month pilot in which COFI runs without a day-to-day PM and
-                engineers own specs, stakeholder sign-off and QA. These results cover the four engineers in the
-                pilot.
+                Since September 2026 I have led COFI through a six-month pilot of a product engineering model
+                developed by Arivo's product organization. The team runs without a day-to-day PM, and engineers own
+                specs and stakeholder sign-off. They took on QA in late November. These results cover the four
+                engineers in the pilot.
             </p>
             <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700">
                 <span class="flex items-center gap-2">
                     <span class="inline-block h-3 w-3 rounded-sm bg-neutral-500"></span>Before: {{ pilotWindows.before }}
                 </span>
                 <span class="flex items-center gap-2">
-                    <span class="inline-block h-3 w-3 rounded-sm bg-blue-500"></span>Now: {{ pilotWindows.now }}
+                    <span class="inline-block h-3 w-3 rounded-sm bg-blue-500"></span>Now: see each card
                 </span>
             </div>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <MetricCompare v-for="metric in pilotMetrics" :key="metric.label" v-bind="metric" />
             </div>
             <p class="max-w-[65ch] leading-relaxed text-neutral-700">
-                Throughput held: delivered work per engineer-month was 13.9 before the pilot and 13.5 during it
-                for the four pilot engineers, so there was no loss of throughput.
+                Throughput was roughly flat: 13.9 items delivered per engineer-month before the pilot and 13.5
+                during it.
             </p>
         </section>
 
@@ -230,8 +231,9 @@ const allFigures = [
                 </p>
                 <p class="max-w-[65ch] text-neutral-300">
                     Windows: Aug 1, 2024 to Jan 31, 2025 versus Jun 14 to Dec 14, 2026. For the pilot: Mar 1 to
-                    Aug 31, 2026 versus Sep 1 to Dec 14, 2026, for the four engineers involved. Engineer counts
-                    come from Jira activity.
+                    Aug 31, 2026 versus Sep 1 to Dec 14, 2026, for the four engineers involved. Peer review and
+                    feature health updates were measured Sep to Oct 2026 only. Engineer counts come from Jira
+                    activity.
                 </p>
             </div>
         </details>

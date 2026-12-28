@@ -209,6 +209,11 @@ a:hover .action,
   font-size: 2.8cqw;
   font-weight: 800;
 }
+.chart p {
+  font-size: 2.4cqw;
+  line-height: 1.25;
+  margin-top: 1cqw;
+}
 .plot {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -398,6 +403,10 @@ main > .mx-auto {
   }
   .chart h3 {
     font-size: 5.6cqw;
+  }
+  .chart p {
+    font-size: 5cqw;
+    margin-top: 2cqw;
   }
   .plot {
     font-size: 3.7cqw;

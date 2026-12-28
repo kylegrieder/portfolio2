@@ -8,8 +8,8 @@ import Portrait from "../components/Portrait.vue";
         <p class="label">Engineering Manager</p>
         <h1>Kyle<br />Grieder<span>.</span></h1>
         <p>
-          I founded and lead a team of seven engineers at Arivo. We build the
-          software behind a $650M+ auto loan portfolio.
+          I founded and lead a team of four engineers at Arivo. We build the
+          software behind a multimillion-dollar auto loan portfolio.
         </p>
         <a class="action" href="#work">Explore my work <span>↓</span></a>
       </div>
@@ -22,13 +22,8 @@ import Portrait from "../components/Portrait.vue";
         <span class="action">Read case study ↗</span>
       </div>
       <div class="chart">
-        <h3>Decision time</h3>
-        <div class="plot">
-          <div>Before</div>
-          <div><i></i>~60 min</div>
-          <div>After</div>
-          <div><i></i>~11 min</div>
-        </div>
+        <h3>Outcome</h3>
+        <p>Risk models could be updated through configuration instead of code changes.</p>
       </div>
     </router-link>
     <router-link to="/leadership" class="story">
