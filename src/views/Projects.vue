@@ -17,6 +17,7 @@ interface Project {
     embed?: { title: string; src: string }
     preview?: 'dracula' | 'babyproof'
     links: ProjectLink[]
+    contact?: ProjectLink
 }
 
 const projects: Project[] = [
@@ -33,7 +34,11 @@ const projects: Project[] = [
         links: [
             { label: 'Open live map', href: 'https://disneyland.kyleg.net/' },
             { label: 'GitHub repo', href: 'https://github.com/kylegrieder/the-conductor' }
-        ]
+        ],
+        contact: {
+            label: 'Want one for your venue?',
+            href: 'mailto:kyle.grieder@gmail.com?subject=A%20live%20map%20for%20my%20venue'
+        }
     },
     {
         name: 'Homarr',
@@ -129,6 +134,9 @@ const projects: Project[] = [
             <ul class="flex flex-wrap gap-x-5">
                 <li v-for="link in project.links" :key="link.href">
                     <ExternalLink :href="link.href" class="min-h-[44px]">{{ link.label }}</ExternalLink>
+                </li>
+                <li v-if="project.contact">
+                    <a :href="project.contact.href" class="link inline-flex min-h-[44px] items-center">{{ project.contact.label }}</a>
                 </li>
             </ul>
         </article>
