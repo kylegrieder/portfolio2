@@ -13,39 +13,40 @@ const caseStudies: CaseStudy[] = [
     {
         name: 'Loan Risk Calculation Engine',
         role: 'Built as a team lead',
-        problem: 'Risk decisions were manual and slow, creating a bottleneck between application and approval.',
-        approach: 'Built a config-driven risk calculation engine so underwriting rules could be tuned without ' +
-            'code changes.',
-        outcome: 'Cut decision time from roughly an hour to about 11 minutes.'
+        problem: 'Arivo needed risk scoring that could keep up as its models changed, without a code change each time.',
+        approach: 'Set up a new config-driven risk engine that replaced earlier versions, and wrote its first risk ' +
+            'logic. The risk model is stored as data.',
+        outcome: 'Risk models could be updated through configuration instead of code changes.'
     },
     {
-        name: 'Original Loan Origination System',
+        name: 'Loan Origination System',
         role: 'Built as a team lead',
-        problem: 'Arivo had no system to originate loans. The process depended on manual workflows with no ' +
-            'centralized platform or bureau connectivity.',
-        approach: 'Designed and built the origination system from the ground up, including direct TransUnion ' +
-            'and Experian bureau integrations and dealer-management tooling for partner dealerships.',
-        outcome: 'Delivered the foundational platform that Arivo\'s lending operations still run on today.'
+        problem: 'Arivo was already originating loans but needed its own origination platform to support growth.',
+        approach: 'Was a major contributor to the new in-house platform, including credit bureau integration work ' +
+            'and dealer-management tooling.',
+        outcome: 'Helped deliver the platform Arivo\'s originations still run on today.'
     },
     {
         name: 'Dealer Loan Structuring Portal',
         role: 'Built as a team lead',
-        problem: 'Dealers had no self-serve way to structure loan terms, adding friction and manual ' +
-            'back-and-forth to every deal.',
-        approach: 'Architected and led development of a dedicated portal for dealers to structure loans ' +
-            'directly.',
-        outcome: 'Increased loan volume and processing efficiency for the dealer channel.'
+        problem: 'Dealers relied on an aging portal to structure and submit deals.',
+        approach: 'Started the codebase for the rebuilt portal and led its development.',
+        outcome: 'A rebuild that replaced the previous version, where dealers structure and submit deals ' +
+            'themselves.'
     },
     {
         name: 'Titles Management Application',
-        problem: 'Title tracking lived in spreadsheets, making status hard to track and error-prone at scale.',
-        approach: 'Replaced the spreadsheet process with a purpose-built titles management application.',
-        outcome: 'Processed titles about 20% faster with a clear audit trail.'
+        role: 'Led the team',
+        problem: 'Title tracking relied heavily on spreadsheets, making status hard to follow at scale.',
+        approach: 'Led the team that built a purpose-built application for tracking titles and records.',
+        outcome: 'Gave the titles team a dedicated system for tracking title status, with less reliance on ' +
+            'spreadsheets.'
     },
     {
         name: 'Partner Integration API',
         problem: 'A lending partner\'s data model didn\'t match Arivo\'s, blocking clean integration.',
-        approach: 'Built a normalization API layer to translate between the two data models.',
+        approach: 'Built the first version of a normalization API that translates between the two data models. ' +
+            'Other engineers have since extended it.',
         outcome: 'Unblocked the partnership without forcing either side to restructure their core systems.'
     },
     {
@@ -53,9 +54,10 @@ const caseStudies: CaseStudy[] = [
         role: 'Led the initiative',
         problem: 'Each app in the team\'s suite implemented its own UI components, causing visual drift and ' +
             'duplicated work.',
-        approach: 'Led the initiative to create a shared Vue.js component library, with another team ' +
-            'building it.',
-        outcome: 'Now used by 4 apps, standardizing UI patterns and cutting duplicate component work.'
+        approach: 'Proposed and named the shared Vue.js component library, helped define its approach and helped ' +
+            'drive adoption, with another team building it.',
+        outcome: 'Was used by 4 apps, standardizing UI patterns and cutting duplicate component work. It is no ' +
+            'longer in use, and the project taught us a lot about maintaining shared resources.'
     }
 ]
 </script>
