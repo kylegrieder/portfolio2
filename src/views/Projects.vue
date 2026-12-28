@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ParkPreview from '../components/ParkPreview.vue'
 import DraculaThemeViewer from '../components/DraculaThemeViewer.vue'
 import ExternalLink from '../components/ExternalLink.vue'
 
@@ -14,19 +15,20 @@ interface Project {
     description: string
     details?: string
     note?: string
-    viewer?: boolean
+    preview?: 'parks' | 'dracula' | 'babyproof'
     links: ProjectLink[]
 }
 
 const projects: Project[] = [
     {
         name: 'The Conductor',
+        preview: 'parks',
         role: 'Creator',
         stack: '3D mapping, live data, forecasting',
         description: 'I built an interactive 3D map of Disneyland Resort that shows live ride wait times. ' +
             'Scrub through the past 24 hours or look ahead to see projected waits for the rest of the day.',
         links: [
-            { label: 'Explore the map', href: 'https://disneyland.kyleg.net/' },
+            { label: 'Open live map', href: 'https://disneyland.kyleg.net/' },
             { label: 'GitHub repo', href: 'https://github.com/kylegrieder/the-conductor' }
         ]
     },
@@ -58,13 +60,14 @@ const projects: Project[] = [
             'Alucard.',
         note: 'The Pro repo is private and commercial, so it isn\'t linkable here. These screenshots are real ' +
             'captures of the port running in JetBrains IDEs.',
-        viewer: true,
+        preview: 'dracula',
         links: [
             { label: 'Dracula Pro', href: 'https://draculatheme.com/pro' }
         ]
     },
     {
         name: 'Babyproof: Crib Defense',
+        preview: 'babyproof',
         role: 'Solo developer and designer, McGriffin Games',
         stack: 'Godot 4, GDScript',
         description: 'A 2D bullet heaven crossed with tower defense: a sleep-deprived parent auto-attacks ' +
@@ -103,7 +106,17 @@ const projects: Project[] = [
             <p class="max-w-[65ch] leading-relaxed text-neutral-200">{{ project.description }}</p>
             <p v-if="project.details" class="max-w-[65ch] leading-relaxed text-neutral-300">{{ project.details }}</p>
             <p v-if="project.note" class="max-w-[65ch] text-sm leading-relaxed text-neutral-400">{{ project.note }}</p>
-            <DraculaThemeViewer v-if="project.viewer" />
+            <ParkPreview v-if="project.preview === 'parks'" />
+            <DraculaThemeViewer v-else-if="project.preview === 'dracula'" />
+            <figure v-else-if="project.preview === 'babyproof'">
+                <img
+                    class="w-full rounded-xl"
+                    src="../assets/images/babyproof-nursery.jpg"
+                    width="1280" height="720" loading="lazy" decoding="async"
+                    alt="A parent defends a fortified crib as pests swarm the Nursery in Babyproof."
+                />
+                <figcaption class="mt-2 text-sm text-neutral-300">The Nursery · Wave 10 of 10</figcaption>
+            </figure>
             <ul class="flex flex-wrap gap-x-5">
                 <li v-for="link in project.links" :key="link.href">
                     <ExternalLink :href="link.href" class="min-h-[44px]">{{ link.label }}</ExternalLink>
