@@ -36,7 +36,9 @@
 
 @layer components {
   .card {
-    @apply bg-neutral-900 text-white rounded-2xl p-6 border border-neutral-700 text-left;
+    @apply text-white rounded-2xl p-6 border text-left;
+    background-color: var(--card);
+    border-color: var(--card-line);
   }
   .section-title {
     @apply text-3xl font-semibold mb-6 text-center;
@@ -60,14 +62,46 @@
     @apply bg-orange-700 text-white hover:bg-orange-700;
   }
 }
+/* Colors are tokens so the whole site can switch with the device's light or dark setting. The values
+   here are the light theme; the dark theme overrides them in the media query just below. */
 :root {
+  color-scheme: light dark;
   --orange: #ff5000;
   --paper: #fff8ec;
+  --ink: #080808;
+  --surface: #141414; /* dark panels on the home page */
+  --card: #171717; /* cards on the inner pages */
+  --card-line: #404040;
+  --accent-label: #a63600; /* small orange text on the page background */
+  --accent-numeral: #b73b00; /* the big stat number */
+  --accent-rule: #ba4100; /* link underlines on the page background */
+  --touch-bg: #000;
+  --touch-ink: #fff;
+  --touch-hover: #a63200;
   background: var(--paper);
-  color: #080808;
+  color: var(--ink);
   --site-font: "DM Sans Variable", Arial, sans-serif;
   font-family: var(--site-font);
   letter-spacing: -0.025em;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12100d;
+    --ink: #f3ebdf;
+    --surface: #1e1b17;
+    --card: #1e1b17;
+    --card-line: #3b362f;
+    --accent-label: #ff7a3d;
+    --accent-numeral: #ff5000;
+    --accent-rule: #ff7a3d;
+    --touch-bg: #f3ebdf;
+    --touch-ink: #12100d;
+    --touch-hover: #ff5000;
+  }
+  /* The "LEHI, UT" caption in the portrait has no fill of its own, so it stays black unless told otherwise. */
+  .portrait text {
+    fill: currentColor;
+  }
 }
 .frame {
   width: 97%;
@@ -102,8 +136,8 @@ nav a {
   min-height: 44px;
 }
 .touch {
-  background: black;
-  color: white;
+  background: var(--touch-bg);
+  color: var(--touch-ink);
   border-radius: 0.55em;
   padding: 0.55em 0.95em;
 }
@@ -116,7 +150,7 @@ a:hover .action,
   text-underline-offset: 0.26em;
 }
 .touch:hover {
-  background: #a63200;
+  background: var(--touch-hover);
 }
 .hero {
   min-height: 49.2cqw;
@@ -186,7 +220,7 @@ a:hover .action,
   gap: 3%;
   align-items: center;
   padding: 2.6cqw 3.3cqw;
-  background: #141414;
+  background: var(--surface);
   color: white;
   border-radius: 1.5cqw;
 }
@@ -264,7 +298,7 @@ a:hover .action,
   margin-top: 1em;
 }
 .story .label {
-  color: #a63600;
+  color: var(--accent-label);
 }
 .metric {
   text-align: center;
@@ -273,7 +307,7 @@ a:hover .action,
 .metric strong {
   display: block;
   font-size: 10cqw;
-  color: #b73b00;
+  color: var(--accent-numeral);
   letter-spacing: -0.085em;
   line-height: 1.2;
 }
@@ -303,7 +337,13 @@ a:hover .action,
 .contact .link,
 main > .mx-auto > p {
   color: inherit;
-  text-decoration-color: #ba4100;
+  text-decoration-color: var(--accent-rule);
+}
+/* A link in the intro line on the page background (Case Studies). The default link color is made for
+   dark cards, and pale orange on the cream page is nearly unreadable. */
+main > .mx-auto > p .link {
+  color: var(--accent-label);
+  text-decoration-color: var(--accent-rule);
 }
 main > .mx-auto {
   padding: 5cqw 0;

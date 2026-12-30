@@ -146,12 +146,12 @@ const allFigures = [
 
         <section class="space-y-4">
             <h2 class="text-xl font-semibold">Team results</h2>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700 dark:text-neutral-300">
                 COFI team, Jira project CO, delivered work across two six-month windows. I led the team through
                 this period. It began alongside a product manager transition, so I treat it as a team result, not
                 a solo one.
             </p>
-            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700">
+            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700 dark:text-neutral-300">
                 <span class="flex items-center gap-2">
                     <span class="inline-block h-3 w-3 rounded-sm bg-neutral-500"></span>Before: {{ teamWindows.before }}
                 </span>
@@ -162,7 +162,7 @@ const allFigures = [
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <MetricCompare v-for="metric in teamMetrics" :key="metric.label" v-bind="metric" />
             </div>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700 dark:text-neutral-300">
                 I also introduced tech-debt tracking: 28 tech-debt items were completed in the last six months,
                 against essentially none tracked before.
             </p>
@@ -170,13 +170,13 @@ const allFigures = [
 
         <section class="space-y-4">
             <h2 class="text-xl font-semibold">Product engineering pilot</h2>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700 dark:text-neutral-300">
                 Since September 2026 I have led COFI through a six-month pilot of a product engineering model
                 developed by Arivo's product organization. The team runs without a day-to-day PM, and engineers own
                 specs and stakeholder sign-off. They took on QA in late November. These results cover the four
                 engineers in the pilot.
             </p>
-            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700">
+            <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700 dark:text-neutral-300">
                 <span class="flex items-center gap-2">
                     <span class="inline-block h-3 w-3 rounded-sm bg-neutral-500"></span>Before: {{ pilotWindows.before }}
                 </span>
@@ -187,7 +187,7 @@ const allFigures = [
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <MetricCompare v-for="metric in pilotMetrics" :key="metric.label" v-bind="metric" />
             </div>
-            <p class="max-w-[65ch] leading-relaxed text-neutral-700">
+            <p class="max-w-[65ch] leading-relaxed text-neutral-700 dark:text-neutral-300">
                 Throughput was roughly flat: 13.9 items delivered per engineer-month before the pilot and 13.5
                 during it.
             </p>
